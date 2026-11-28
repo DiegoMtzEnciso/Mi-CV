@@ -12,6 +12,9 @@
  */
 export const TODO = (hint) => Object.freeze({ todo: hint })
 
+// URL del sitio de KIKO'S: cámbiala aquí. Si queda como TODO(...) o null, no se muestra ningún enlace.
+const KIKOS_URL = 'https://kikos.stardest.com'
+
 /** Dirección pública del portafolio. Completa las etiquetas canonical y Open Graph. */
 export const siteUrl = TODO('URL pública del portafolio, sin "/" final. Ej.: https://tu-subdominio.stardest.com')
 
@@ -138,15 +141,19 @@ export const projects = [
     id: 'kikos',
     title: "Taquería KIKO'S",
     category: { es: 'PWA', en: 'PWA' },
-    description: TODO("KIKO'S · descripción corta: { es, en }"),
-    problem: TODO("KIKO'S · problema: { es, en }"),
-    solution: TODO("KIKO'S · solución: { es, en }"),
-    result: TODO("KIKO'S · resultado: { es, en }"),
-    role: TODO("KIKO'S · tu rol: { es, en }"),
-    tech: TODO("KIKO'S · tecnologías: ['...']"),
-    url_demo: TODO("KIKO'S · URL pública, o null si no hay"),
-    url_repo: TODO("KIKO'S · repositorio, o null"),
-    image: TODO("KIKO'S · captura en public/projects/kikos.webp y luego '/projects/kikos.webp'"),
+    description: {
+      es: 'PWA con menú y pedidos por WhatsApp para una taquería de carnes asadas y tacos.',
+      en: 'A PWA with a menu and WhatsApp ordering for a grilled meat and taco shop.',
+    },
+    problem: TODO("KIKO'S · problema que resolvía: { es, en }"),
+    solution: TODO("KIKO'S · qué construiste tú: { es, en }"),
+    result: TODO("KIKO'S · resultado o métrica real: { es, en }"),
+    role: { es: 'Desarrollador Frontend', en: 'Frontend Developer' },
+    tech: ['React'],
+    url_demo: KIKOS_URL,
+    url_repo: TODO("KIKO'S · URL del repositorio, o null si es privado"),
+    // Captura de 1280 px de ancho. Mientras el archivo no exista se muestra un marcador temporal.
+    image: '/projects/kikos.webp',
     embed: true,
   },
 ]
