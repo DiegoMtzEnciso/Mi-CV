@@ -19,6 +19,3 @@ export function formatDate(value, lang) {
     new Date(Date.UTC(Number(year), Number(month) - 1, 1)),
   )
 }
-
-/** Un proyecto se publica cuando tiene algo que mostrar. */
-export const isPublished = (project) => isFilled(project.image) || isFilled(project.url_demo)

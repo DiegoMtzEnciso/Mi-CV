@@ -90,9 +90,6 @@ export const aiTools = ['Claude Code', 'Gemini', 'GitHub Copilot', 'Codex', 'Ope
 // ---------------------------------------------------------------------------
 // Proyectos
 //
-// Un proyecto se publica cuando tiene `image` o `url_demo`. Mientras no tenga ninguno,
-// solo se ve en `npm run dev`, marcado como borrador.
-//
 //  image     Captura 1280×800 en WebP dentro de public/projects/. Ej.: '/projects/pos.webp'
 //  url_demo  Sin URL no aparece el botón "Ver demo en vivo".
 //  url_repo  Usa null si el repositorio es privado.
@@ -138,21 +135,6 @@ export const projects = [
     embed: false,
   },
   {
-    id: 'landing',
-    title: TODO('Landing · nombre del cliente o del sitio'),
-    category: { es: 'Landing page', en: 'Landing page' },
-    description: TODO('Landing · descripción corta: { es, en }'),
-    problem: TODO('Landing · problema: { es, en }'),
-    solution: TODO('Landing · solución: { es, en }'),
-    result: TODO('Landing · resultado: { es, en }'),
-    role: TODO('Landing · tu rol: { es, en }'),
-    tech: TODO("Landing · tecnologías: ['...']"),
-    url_demo: TODO('Landing · URL pública, o null si no hay'),
-    url_repo: TODO('Landing · repositorio, o null'),
-    image: TODO("Landing · captura en public/projects/landing.webp y luego '/projects/landing.webp'"),
-    embed: true,
-  },
-  {
     id: 'kikos',
     title: "Taquería KIKO'S",
     category: { es: 'PWA', en: 'PWA' },
@@ -165,36 +147,6 @@ export const projects = [
     url_demo: TODO("KIKO'S · URL pública, o null si no hay"),
     url_repo: TODO("KIKO'S · repositorio, o null"),
     image: TODO("KIKO'S · captura en public/projects/kikos.webp y luego '/projects/kikos.webp'"),
-    embed: true,
-  },
-  {
-    id: 'pos',
-    title: TODO('POS · nombre del sistema o del cliente'),
-    category: { es: 'Punto de venta (POS)', en: 'Point of sale (POS)' },
-    description: TODO('POS · descripción corta: { es, en }'),
-    problem: TODO('POS · problema: { es, en }'),
-    solution: TODO('POS · solución: { es, en }'),
-    result: TODO('POS · resultado: { es, en }'),
-    role: TODO('POS · tu rol: { es, en }'),
-    tech: TODO("POS · tecnologías: ['...']"),
-    url_demo: TODO('POS · URL pública, o null si no hay'),
-    url_repo: TODO('POS · repositorio, o null'),
-    image: TODO("POS · captura sin datos reales de clientes en public/projects/pos.webp y luego '/projects/pos.webp'"),
-    embed: true,
-  },
-  {
-    id: 'dashboard',
-    title: TODO('Dashboard · nombre del sistema o del cliente'),
-    category: { es: 'Dashboard', en: 'Dashboard' },
-    description: TODO('Dashboard · descripción corta: { es, en }'),
-    problem: TODO('Dashboard · problema: { es, en }'),
-    solution: TODO('Dashboard · solución: { es, en }'),
-    result: TODO('Dashboard · resultado: { es, en }'),
-    role: TODO('Dashboard · tu rol: { es, en }'),
-    tech: TODO("Dashboard · tecnologías: ['...']"),
-    url_demo: TODO('Dashboard · URL pública, o null si no hay'),
-    url_repo: TODO('Dashboard · repositorio, o null'),
-    image: TODO("Dashboard · captura sin datos reales de clientes en public/projects/dashboard.webp y luego '/projects/dashboard.webp'"),
     embed: true,
   },
 ]

@@ -65,8 +65,6 @@ export const translations = {
       openSite: 'Abrir sitio',
       repo: 'Código',
       imageAlt: 'Captura de pantalla de {title}',
-      draft: 'Borrador: solo visible en desarrollo',
-      noImage: 'Falta la captura',
     },
     demo: {
       title: 'Demo de {title}',
@@ -164,8 +162,6 @@ export const translations = {
       openSite: 'Open site',
       repo: 'Code',
       imageAlt: 'Screenshot of {title}',
-      draft: 'Draft: only visible in development',
-      noImage: 'Screenshot missing',
     },
     demo: {
       title: '{title} demo',

@@ -5,7 +5,7 @@ import { TagList } from '@/components/common/TagList.jsx'
 import { GlassBadge } from '@/components/glassyui/glass-badge'
 import { GlassButton } from '@/components/glassyui/glass-button'
 import { useLanguage } from '@/i18n/LanguageContext.js'
-import { isFilled, isPublished, localize } from '@/lib/content.js'
+import { isFilled, localize } from '@/lib/content.js'
 import actionStyles from '@/components/common/Actions.module.css'
 import styles from './ProjectCard.module.css'
 
@@ -21,7 +21,6 @@ export function ProjectCard({ project, onOpenDemo }) {
   // La captura solo se usa si el archivo existe en public/projects/.
   const image = __PUBLIC_ASSETS__.projects.includes(project.image) ? project.image : null
   const demoUrl = isFilled(project.url_demo) ? project.url_demo : null
-  const draft = !isPublished(project)
   const filledDetails = details.filter((key) => localize(project[key], lang))
 
   return (
@@ -37,13 +36,12 @@ export function ProjectCard({ project, onOpenDemo }) {
             decoding="async"
           />
         ) : (
-          <p className={styles.noImage}>{draft ? t.projects.noImage : title}</p>
+          <p className={styles.noImage}>{title}</p>
         )}
       </div>
 
       <div className={styles.badges}>
         <GlassBadge tone="blue">{category}</GlassBadge>
-        {draft && <GlassBadge tone="orange">{t.projects.draft}</GlassBadge>}
       </div>
       <h3 className={styles.name}>{title}</h3>
       {description && <p className={styles.description}>{description}</p>}
