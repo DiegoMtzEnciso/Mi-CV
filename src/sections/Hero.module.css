@@ -52,20 +52,10 @@
 }
 
 .value {
-  max-width: 34em;
-  margin-top: 24px;
-  font-size: 1.1rem;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 32px;
-}
-
-.actions > * {
-  flex: 1 1 100%;
+  max-width: 30em;
+  margin-top: 22px;
+  font-size: clamp(1.1rem, 1rem + 0.5vw, 1.3rem);
+  line-height: 1.5;
 }
 
 .side {
@@ -112,22 +102,6 @@
 .currentAction {
   margin-top: auto;
   padding-top: 20px;
-}
-
-@media (max-width: 479px) {
-  .actions > a {
-    flex: 1 1 40%;
-  }
-}
-
-@media (min-width: 480px) {
-  .actions > * {
-    flex: 0 0 auto;
-  }
-
-  .actions > p {
-    flex-basis: 100%;
-  }
 }
 
 @media (min-width: 768px) {

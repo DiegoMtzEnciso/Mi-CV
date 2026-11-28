@@ -1,6 +1,5 @@
 import { BentoCard } from '@/components/common/BentoCard.jsx'
-import { CvButton } from '@/components/common/CvButton.jsx'
-import { EmailActions } from '@/components/common/EmailActions.jsx'
+import { HeroActions } from '@/components/common/HeroActions.jsx'
 import { Icon } from '@/components/common/Icon.jsx'
 import { LinkButton } from '@/components/common/LinkButton.jsx'
 import { GlassBadge } from '@/components/glassyui/glass-badge'
@@ -43,17 +42,7 @@ export function Hero() {
         <p className={styles.education}>{hero.education}</p>
         <p className={styles.value}>{hero.value}</p>
 
-        <EmailActions className={styles.actions}>
-          <LinkButton href={profile.github}>
-            <Icon name="github" />
-            GitHub
-          </LinkButton>
-          <LinkButton href={profile.linkedin}>
-            <Icon name="linkedin" />
-            LinkedIn
-          </LinkButton>
-          <CvButton />
-        </EmailActions>
+        <HeroActions />
       </BentoCard>
 
       <div className={`${styles.side} span-4`}>

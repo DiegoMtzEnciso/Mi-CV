@@ -4,7 +4,7 @@ export const translations = {
     meta: {
       title: 'Diego Martínez — Full-Stack Developer enfocado en Frontend',
       description:
-        'Portafolio de Diego Martínez: sitios web y dashboards conectados a sistemas reales. Abierto a empleo, prácticas y proyectos freelance.',
+        'Portafolio de Diego Martínez: interfaces y dashboards conectados a IoT y bases de datos. Abierto a empleo, prácticas y proyectos freelance.',
     },
     a11y: {
       skip: 'Saltar al contenido',
@@ -28,7 +28,7 @@ export const translations = {
       education:
         'Técnico Analista Programador (titulado) · Estudiante de Ingeniería en Tecnologías del Internet',
       value:
-        'Construyo sitios web y dashboards conectados a sistemas reales.',
+        'Desarrollo interfaces y dashboards conectados a IoT y bases de datos.',
       statusLabel: 'Disponible',
       statusTitle: 'Abierto a nuevas oportunidades',
       statusItems: ['Ofertas laborales', 'Prácticas profesionales', 'Proyectos freelance'],
@@ -89,7 +89,7 @@ export const translations = {
     meta: {
       title: 'Diego Martínez — Frontend-focused Full-Stack Developer',
       description:
-        'Portfolio of Diego Martínez: websites and dashboards connected to real systems. Open to jobs, internships and freelance projects.',
+        'Portfolio of Diego Martínez: interfaces and dashboards connected to IoT and databases. Open to jobs, internships and freelance projects.',
     },
     a11y: {
       skip: 'Skip to content',
@@ -112,7 +112,7 @@ export const translations = {
       education:
         'Programmer Analyst Technician (degree completed) · Internet Technologies Engineering student',
       value:
-        'I build websites and dashboards connected to real systems.',
+        'I build interfaces and dashboards connected to IoT and databases.',
       statusLabel: 'Available',
       statusTitle: 'Open to new opportunities',
       statusItems: ['Job offers', 'Internships', 'Freelance projects'],

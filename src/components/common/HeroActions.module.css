@@ -1,0 +1,38 @@
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin-top: 28px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.icons {
+  display: flex;
+  gap: 4px;
+}
+
+.feedback {
+  flex-basis: 100%;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.feedback:empty {
+  position: absolute;
+}
+
+@media (max-width: 479px) {
+  .buttons {
+    width: 100%;
+  }
+
+  .buttons > * {
+    flex: 1 1 100%;
+  }
+}
