@@ -37,7 +37,7 @@ src/
 - **Completar datos:** todo lo pendiente está en `src/data/portfolio.js`; busca `TODO(`.
   Un campo pendiente no se muestra.
 - **Añadir un proyecto:** un objeto en `projects` con su captura (1280 px, WebP) en `public/projects/`.
-- **Activar el CV:** copia el PDF a `public/cv.pdf`. Sin ese archivo no hay botón.
+- **Activar el CV:** copia el PDF a `public/cv-diego-martinez.pdf`. El archivo actual es temporal: solo se ofrece en desarrollo.
 - **Foto de perfil (opcional):** `public/avatar.jpg`, cuadrada.
 - **Textos de la interfaz:** `src/i18n/translations.js` (ES y EN con las mismas claves).
 - **Cambiar colores, radios o duraciones:** `src/styles/tokens.css` (hay valores para cada tema).
@@ -64,4 +64,4 @@ El `Dockerfile` compila con Node 22 y sirve `dist/` con nginx en el puerto 80.
 3. Para redesplegar en cada `git push`, crea un webhook en GitHub con `https://stardest.com/webhook`
    y el secreto que muestra StarDest al terminar el despliegue.
 
-Para activar el CV, añade `public/cv.pdf`, haz commit y push.
+Para activar el CV, añade `public/cv-diego-martinez.pdf`, haz commit y push.

@@ -105,7 +105,7 @@ export const translations = {
       copy: 'Copy email',
       copied: 'Email copied',
       copyError: 'Could not copy. Please select the address manually.',
-      downloadCv: 'Download résumé',
+      downloadCv: 'Download CV',
     },
     hero: {
       role: 'Frontend-focused Full‑Stack Developer',

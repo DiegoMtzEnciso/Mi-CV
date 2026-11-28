@@ -6,8 +6,12 @@ export const profile = {
   mailto: `mailto:${email}`,
   github: 'https://github.com/DiegoMtzEnciso',
   linkedin: 'https://www.linkedin.com/in/diego-martinez-349522443',
-  // Solo se muestra si existe public/cv.pdf (lo detecta plugins/site.js).
-  cv: { href: '/cv.pdf', fileName: 'CV-Diego-Martinez.pdf', available: __PUBLIC_ASSETS__.cv },
+  // El archivo temporal solo se ofrece en desarrollo; tu CV real, siempre (ver plugins/site.js).
+  cv: {
+    href: '/cv-diego-martinez.pdf',
+    fileName: 'cv-diego-martinez.pdf',
+    available: __PUBLIC_ASSETS__.cv === 'real' || (import.meta.env.DEV && __PUBLIC_ASSETS__.cv === 'placeholder'),
+  },
   avatar: __PUBLIC_ASSETS__.avatar ? '/avatar.jpg' : null,
 }
 
