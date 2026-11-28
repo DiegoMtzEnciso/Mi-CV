@@ -1,0 +1,29 @@
+/* Ajustes sobre GlassPanel: radio, espaciado, tinte de contraste y elevación. */
+.card {
+  --lg-panel-radius: var(--radius-card);
+  min-width: 0;
+  padding: 24px;
+  background-color: var(--card-tint);
+  transition:
+    translate var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
+}
+
+@media (hover: hover) {
+  .card:hover {
+    --lg-panel-elevation-shadow: var(--lg-shadow-raised);
+    translate: 0 -4px;
+  }
+}
+
+@media (min-width: 768px) {
+  .card {
+    padding: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card:hover {
+    translate: none;
+  }
+}

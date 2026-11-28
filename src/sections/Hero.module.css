@@ -1,0 +1,135 @@
+.hero {
+  padding-block: 28px 24px;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.badge {
+  align-self: flex-start;
+  padding: 0.35rem 0.8rem;
+  white-space: normal;
+}
+
+.name {
+  margin-top: 22px;
+  font-size: clamp(3rem, 1.5rem + 6.6vw, 5.25rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 0.98;
+}
+
+.role {
+  margin-top: 20px;
+  font-size: clamp(1.2rem, 1.05rem + 0.8vw, 1.6rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--accent-cyan);
+}
+
+.education {
+  margin-top: 8px;
+  color: var(--text-2);
+  font-size: 0.95rem;
+}
+
+.value {
+  max-width: 34em;
+  margin-top: 24px;
+  font-size: 1.1rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+.actions > * {
+  flex: 1 1 100%;
+}
+
+.side {
+  display: grid;
+  gap: var(--gap);
+  grid-template-rows: auto 1fr;
+}
+
+.kicker {
+  color: var(--text-2);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.cardTitle {
+  margin-top: 6px;
+  font-size: 1.2rem;
+  font-weight: 650;
+}
+
+.list {
+  margin-top: 14px;
+  color: var(--text-2);
+  font-size: 0.95rem;
+}
+
+.list li {
+  padding-block: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.current {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.currentText {
+  margin-top: 8px;
+  color: var(--text-2);
+  font-size: 0.95rem;
+}
+
+.currentAction {
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+@media (min-width: 480px) {
+  .actions > * {
+    flex: 0 0 auto;
+  }
+
+  .actions > p {
+    flex-basis: 100%;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding-block: 40px 24px;
+  }
+}
+
+/* Entre tablet y escritorio, las tarjetas laterales pasan debajo y se reparten en dos. */
+@media (min-width: 768px) and (max-width: 959px) {
+  .hero > .main,
+  .hero > .side {
+    grid-column: 1 / -1;
+  }
+
+  .hero > .side {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+}
+
+@media (min-width: 960px) {
+  .hero > .main {
+    padding: 56px;
+  }
+}

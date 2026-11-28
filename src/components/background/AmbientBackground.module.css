@@ -1,0 +1,42 @@
+/*
+ * Orbes estáticos hechos con degradados: ya son difusos, así que no necesitan filter: blur.
+ * No se animan porque cada fotograma obligaría a recalcular el backdrop-filter de todo el vidrio.
+ */
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.orb {
+  position: absolute;
+  width: max(52vw, 460px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.violet {
+  top: -18%;
+  left: -10%;
+  background: radial-gradient(closest-side, var(--orb-violet), transparent);
+}
+
+.blue {
+  top: 14%;
+  right: -18%;
+  background: radial-gradient(closest-side, var(--orb-blue), transparent);
+}
+
+.cyan {
+  bottom: -14%;
+  left: 2%;
+  background: radial-gradient(closest-side, var(--orb-cyan), transparent);
+}
+
+.pink {
+  right: 14%;
+  bottom: -22%;
+  background: radial-gradient(closest-side, var(--orb-pink), transparent);
+}

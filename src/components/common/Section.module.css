@@ -1,0 +1,35 @@
+.section {
+  padding-block: 48px;
+}
+
+.header {
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--accent-blue);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.title {
+  font-size: clamp(1.75rem, 1.25rem + 2.1vw, 2.75rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+
+/* Etiqueta pequeña dentro de las tarjetas. */
+.label {
+  margin: 0 0 16px;
+  color: var(--text-2);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: 72px;
+  }
+}

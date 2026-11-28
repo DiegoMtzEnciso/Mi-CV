@@ -1,0 +1,87 @@
+.text {
+  display: grid;
+  gap: 14px;
+  font-size: 1.05rem;
+}
+
+.text p + p {
+  color: var(--text-2);
+}
+
+.languages {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+
+.languages span {
+  margin-right: 10px;
+  color: var(--text-2);
+}
+
+.company {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 1.75rem;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+.company:hover svg {
+  color: var(--accent-blue);
+}
+
+.role {
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+.muted {
+  margin-top: 10px;
+  color: var(--text-2);
+  font-size: 0.92rem;
+}
+
+.timeline li {
+  position: relative;
+  padding-left: 22px;
+}
+
+.timeline li + li {
+  margin-top: 20px;
+}
+
+.timeline li::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-blue);
+}
+
+.timeline li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 22px;
+  bottom: -22px;
+  left: 3px;
+  width: 1px;
+  background: var(--line);
+}
+
+.itemTitle {
+  font-size: 0.98rem;
+  font-weight: 500;
+}
+
+.itemDetail {
+  color: var(--text-2);
+  font-size: 0.85rem;
+}

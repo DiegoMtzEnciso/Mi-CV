@@ -1,0 +1,74 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 340px;
+}
+
+/* Brillo de color propio de cada proyecto, sobre el tinte base. */
+.cyan {
+  background-image: radial-gradient(
+    120% 90% at 100% 0%,
+    color-mix(in srgb, var(--accent-cyan) 14%, transparent),
+    transparent 62%
+  );
+}
+
+.violet {
+  background-image: radial-gradient(
+    120% 90% at 100% 0%,
+    color-mix(in srgb, var(--accent-violet) 16%, transparent),
+    transparent 62%
+  );
+}
+
+.name {
+  margin-top: 20px;
+  font-size: clamp(2.25rem, 1.7rem + 2vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+
+.description {
+  max-width: 36em;
+  margin-top: 12px;
+  margin-bottom: 28px;
+  color: var(--text-2);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-self: stretch;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.role {
+  margin: 0;
+}
+
+.role dt {
+  color: var(--text-2);
+  font-size: 0.8rem;
+}
+
+.role dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.footer {
+  margin-top: 24px;
+}
+
+@media (min-width: 768px) {
+  /* Con un total impar, la última tarjeta ocupa toda la fila. */
+  .card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}

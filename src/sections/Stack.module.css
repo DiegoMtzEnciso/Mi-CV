@@ -1,0 +1,10 @@
+.filter {
+  max-width: 480px;
+  margin-bottom: var(--gap);
+}
+
+/* Cinco opciones deben caber desde 320 px. */
+.control > button {
+  min-height: 40px;
+  padding-inline: 0.25rem;
+}

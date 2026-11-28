@@ -1,0 +1,83 @@
+.wrapper {
+  position: fixed;
+  right: 0;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  left: 0;
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.dock {
+  --lg-dock-size: 2.75rem;
+  --lg-dock-gap: 0.125rem;
+  --lg-dock-pad: 0.5rem;
+  pointer-events: auto;
+}
+
+/* Más cuerpo que el vidrio base: el Dock flota sobre texto y los iconos deben leerse. */
+.dock > :global(.lg-dock-shelf) {
+  background-color: var(--header-tint);
+}
+
+/* Las etiquetas las muestra GlassTooltip; la etiqueta integrada del Dock quedaría duplicada. */
+.dock :global(.lg-dock-label) {
+  display: none;
+}
+
+.item {
+  border-radius: 14px;
+  color: var(--text);
+  transition:
+    translate var(--duration) var(--ease),
+    background-color var(--duration) var(--ease);
+}
+
+.item svg {
+  width: 22px;
+  height: 22px;
+}
+
+.item[data-active='true'] {
+  background-color: color-mix(in srgb, var(--text) 12%, transparent);
+}
+
+@media (hover: hover) {
+  .item:hover {
+    translate: 0 -4px;
+    background-color: color-mix(in srgb, var(--text) 12%, transparent);
+  }
+}
+
+.themeIcons {
+  display: grid;
+  place-items: center;
+}
+
+.themeIcons > span {
+  grid-area: 1 / 1;
+  display: grid;
+  transition:
+    opacity 320ms var(--ease),
+    rotate 320ms var(--ease);
+}
+
+.themeIcons > .off {
+  opacity: 0;
+  rotate: -60deg;
+}
+
+@media (min-width: 768px) {
+  .dock {
+    --lg-dock-size: 3rem;
+    --lg-dock-gap: 0.375rem;
+    --lg-dock-pad: 0.625rem;
+  }
+}
+
+@media print {
+  .wrapper {
+    display: none;
+  }
+}

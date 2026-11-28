@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es" class="dark" data-lg-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Diego Martinez — Full-Stack Developer enfocado en Frontend</title>
+    <meta
+      name="description"
+      content="Portafolio de Diego Martinez: landing pages, PWA, POS y dashboards conectados a sistemas reales. Abierto a empleo, prácticas y proyectos freelance."
+    />
+    <meta name="theme-color" content="#08080b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Diego Martinez — Full-Stack Developer" />
+    <meta property="og:description" content="Landing pages, PWA, POS y dashboards conectados a sistemas reales." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Aplica el tema antes del primer pintado: preferencia guardada por Glassy UI o la del sistema.
+      ;(function () {
+        var theme
+        try {
+          theme = JSON.parse(localStorage.getItem('glassy-ui-preferences') || '{}').theme
+        } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+        }
+        var root = document.documentElement
+        root.setAttribute('data-lg-theme', theme)
+        root.classList.toggle('dark', theme === 'dark')
+      })()
+    </script>
+    <style>
+      /* Evita el destello antes de que cargue la hoja de estilos. */
+      html { background: #08080b; }
+      html[data-lg-theme='light'] { background: #f4f4f7; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="color: #8e8e93; padding: 24px; font-family: system-ui">
+        Diego Martinez — Full-Stack Developer · devdiegomtz@gmail.com
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
