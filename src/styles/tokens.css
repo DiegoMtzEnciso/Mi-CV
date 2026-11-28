@@ -65,10 +65,9 @@
   }
 }
 
-/* En móvil el Dock está arriba: no hace falta reservar espacio al final de la página. */
+/* El Dock móvil es compacto: basta con reservar menos espacio al final. */
 @media (max-width: 767px) {
   :root {
-    --header-height: 70px;
-    --dock-space: 24px;
+    --dock-space: 84px;
   }
 }

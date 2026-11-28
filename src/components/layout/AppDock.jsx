@@ -3,6 +3,7 @@ import { GlassDock, GlassDockItem, GlassDockSeparator } from '@/components/glass
 import { GlassTooltip, GlassTooltipContent, GlassTooltipTrigger } from '@/components/glassyui/glass-tooltip'
 import { dockSections } from '@/data/profile.js'
 import { useActiveSection } from '@/hooks/useActiveSection.js'
+import { useHideOnScroll } from '@/hooks/useHideOnScroll.js'
 import { useThemeToggle } from '@/hooks/useThemeToggle.js'
 import { useLanguage } from '@/i18n/LanguageContext.js'
 import styles from './AppDock.module.css'
@@ -21,11 +22,12 @@ function WithTooltip({ label, children }) {
 export function AppDock() {
   const { t } = useLanguage()
   const active = useActiveSection(sectionIds)
+  const hidden = useHideOnScroll()
   const { theme, toggleTheme } = useThemeToggle()
   const themeLabel = theme === 'dark' ? t.theme.toLight : t.theme.toDark
 
   return (
-    <nav className={styles.wrapper} aria-label={t.a11y.dock}>
+    <nav className={styles.wrapper} data-hidden={hidden} aria-label={t.a11y.dock}>
       <GlassDock className={styles.dock}>
         {dockSections.map(({ id, icon }) => (
           <WithTooltip key={id} label={t.nav[id]}>
