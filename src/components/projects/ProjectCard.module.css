@@ -1,3 +1,7 @@
+.card.card {
+  padding: 20px;
+}
+
 .card {
   display: flex;
   flex-direction: column;
@@ -17,7 +21,7 @@
 
 .name {
   margin-top: 12px;
-  font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
+  font-size: 1.65rem;
   font-weight: 700;
   letter-spacing: -0.035em;
 }
@@ -76,12 +80,5 @@
 @media (max-width: 479px) {
   .footer > * {
     flex: 1 1 100%;
-  }
-}
-
-@media (min-width: 768px) {
-  /* Con un total impar, la última tarjeta ocupa toda la fila. */
-  .card:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
   }
 }

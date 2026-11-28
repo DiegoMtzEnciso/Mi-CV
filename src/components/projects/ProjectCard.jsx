@@ -24,7 +24,7 @@ export function ProjectCard({ project }) {
   const filledDetails = details.filter((key) => localize(project[key], lang))
 
   return (
-    <BentoCard role="article" className={`${styles.card} span-6`}>
+    <BentoCard role="article" className={styles.card}>
       <ProjectPreview title={title} url={url} image={image} />
 
       <div className={styles.badges}>

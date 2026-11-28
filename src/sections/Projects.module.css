@@ -1,0 +1,30 @@
+/*
+ * Pensada para tres proyectos, sin huecos ni tarjetas sueltas:
+ * móvil: 1 columna · tablet: la primera destacada a lo ancho y dos debajo · escritorio: 3 columnas.
+ * Las tarjetas de una fila miden lo mismo (stretch por defecto).
+ */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+}
+
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid > :first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .grid > :first-child:nth-last-child(odd) {
+    grid-column: auto;
+  }
+}
