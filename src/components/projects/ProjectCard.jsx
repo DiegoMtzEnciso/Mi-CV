@@ -21,7 +21,8 @@ export function ProjectCard({ project }) {
   const image = __PUBLIC_ASSETS__.projects.includes(project.image) ? project.image : null
   // Sin URL (TODO o null) no se genera ningún enlace.
   const url = isFilled(project.url_demo) ? project.url_demo : null
-  const filledDetails = details.filter((key) => localize(project[key], lang))
+  // En producción solo lo completo; en desarrollo también se señala lo pendiente.
+  const shownDetails = details.filter((key) => import.meta.env.DEV || localize(project[key], lang))
 
   return (
     <BentoCard role="article" className={styles.card}>
@@ -33,15 +34,21 @@ export function ProjectCard({ project }) {
       <h3 className={styles.name}>{title}</h3>
       {description && <p className={styles.description}>{description}</p>}
 
-      {filledDetails.length > 0 && (
-        <dl className={styles.details}>
-          {filledDetails.map((key) => (
-            <div key={key}>
-              <dt>{t.projects[key]}</dt>
-              <dd>{localize(project[key], lang)}</dd>
-            </div>
-          ))}
-        </dl>
+      {shownDetails.length > 0 && (
+        <details className={styles.more}>
+          <summary>
+            {t.projects.details}
+            <span className="visually-hidden">: {title}</span>
+          </summary>
+          <dl className={styles.details}>
+            {shownDetails.map((key) => (
+              <div key={key}>
+                <dt>{t.projects[key]}</dt>
+                <dd>{localize(project[key], lang) ?? <span className={styles.pending}>{t.dev.pending}</span>}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
       )}
 
       <div className={styles.meta}>
@@ -51,7 +58,7 @@ export function ProjectCard({ project }) {
             <dd>{role}</dd>
           </dl>
         )}
-        {isFilled(project.tech) && <TagList items={project.tech} />}
+        {isFilled(project.tech) && <TagList items={project.tech} label={t.projects.techLabel} />}
       </div>
 
       <div className={styles.footer}>

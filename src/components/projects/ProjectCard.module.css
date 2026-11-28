@@ -82,3 +82,43 @@
     flex: 1 1 100%;
   }
 }
+
+.more {
+  align-self: stretch;
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.more summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.more summary::-webkit-details-marker {
+  display: none;
+}
+
+.more summary::after {
+  content: '+';
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+.more[open] summary::after {
+  content: '−';
+}
+
+.more .details {
+  margin: 4px 0 6px;
+}
+
+.pending {
+  color: var(--text-2);
+  font-style: italic;
+}
