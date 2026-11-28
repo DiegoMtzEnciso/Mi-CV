@@ -5,4 +5,5 @@ dist
 *.log
 *.local
 .env*
+!.env.production
 *.zip

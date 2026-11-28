@@ -55,6 +55,11 @@ src/
 - Los orbes no se animan, para no recalcular el `backdrop-filter` en cada fotograma.
 - Si cambias colores o la opacidad del vidrio, vuelve a revisar el contraste en ambos temas.
 
+## Variables de entorno
+
+Ver `.env.example`. Para el despliegue, ponlas en `.env.production` (valores públicos) y súbelo a Git:
+así no dependes de que el servidor permita configurar variables.
+
 ## Despliegue en StarDest
 
 El `Dockerfile` compila con Node 22 y sirve `dist/` con nginx en el puerto 80.

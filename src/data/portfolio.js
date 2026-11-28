@@ -14,9 +14,6 @@ export const TODO = (hint) => Object.freeze({ todo: hint })
 // URL del sitio de KIKO'S: cámbiala aquí. Si queda como TODO(...) o null, no se muestra ningún enlace.
 const KIKOS_URL = 'https://kikos.stardest.com'
 
-/** Dirección pública del portafolio. Completa las etiquetas canonical y Open Graph. */
-export const siteUrl = TODO('URL pública del portafolio, sin "/" final. Ej.: https://tu-subdominio.stardest.com')
-
 // ---------------------------------------------------------------------------
 // Experiencia (Oxis se presenta aquí como empresa; sus trabajos van en `projects`)
 // ---------------------------------------------------------------------------

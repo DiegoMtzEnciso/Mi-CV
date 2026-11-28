@@ -25,4 +25,7 @@ dist-ssr
 
 # Secretos y paquetes de despliegue
 .env*
+# Solo contienen valores públicos.
+!.env.example
+!.env.production
 *.zip

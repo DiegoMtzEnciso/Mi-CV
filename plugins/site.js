@@ -1,9 +1,22 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { siteUrl } from '../src/data/portfolio.js'
+import { loadEnv } from 'vite'
 
-const publicDir = fileURLToPath(new URL('../public', import.meta.url))
+const rootDir = fileURLToPath(new URL('..', import.meta.url))
+const publicDir = path.join(rootDir, 'public')
+
+/** URL final sin "/" al final, o null si falta o apunta a un equipo local. */
+export function resolveSiteUrl(value) {
+  try {
+    const url = new URL(value)
+    const local = /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(url.hostname) || url.hostname.endsWith('.local')
+    if (!['http:', 'https:'].includes(url.protocol) || local) return null
+    return (url.origin + url.pathname).replace(/\/+$/, '')
+  } catch {
+    return null
+  }
+}
 
 // Archivos opcionales: la interfaz solo los usa si existen.
 const CV_FILE = 'cv-diego-martinez.pdf'
@@ -27,13 +40,23 @@ function readPublicAssets() {
 
 /**
  * - __PUBLIC_ASSETS__: qué archivos opcionales hay en public/.
- * - index.html: añade canonical, og:url e imágenes absolutas cuando `siteUrl` está completo.
+ * - index.html: con VITE_SITE_URL añade canonical, og:url y la og:image absoluta.
  */
 export function sitePlugin() {
+  let siteUrl = null
+  let isBuild = false
+
   return {
     name: 'portfolio-site',
-    config: () => ({ define: { __PUBLIC_ASSETS__: JSON.stringify(readPublicAssets()) } }),
+    config: (_config, { mode, command }) => {
+      isBuild = command === 'build'
+      siteUrl = resolveSiteUrl(loadEnv(mode, rootDir, 'VITE_').VITE_SITE_URL)
+      return { define: { __PUBLIC_ASSETS__: JSON.stringify(readPublicAssets()) } }
+    },
     buildStart() {
+      if (isBuild && !siteUrl) {
+        this.warn('VITE_SITE_URL no está definida (o es local): se omiten canonical, og:url y og:image.')
+      }
       if (cvStatus() === 'placeholder') {
         this.warn(`public/${CV_FILE} es el archivo temporal: en producción no se muestra el botón de CV.`)
       }
@@ -49,13 +72,15 @@ export function sitePlugin() {
       server.watcher.on('change', onChange)
     },
     transformIndexHtml(html) {
-      if (typeof siteUrl !== 'string') return html
-      const base = siteUrl.replace(/\/$/, '')
+      // Sin URL final no se publican imágenes relativas ni direcciones locales.
+      if (!siteUrl) {
+        return html.replace(/\n\s*<meta (?:property|name)="(?:og:image(?::\w+)?|twitter:image)"[^>]*\/>/g, '')
+      }
       return {
-        html: html.replaceAll('content="/og.png"', `content="${base}/og.png"`),
+        html: html.replaceAll('content="/og.png"', `content="${siteUrl}/og.png"`),
         tags: [
-          { tag: 'link', attrs: { rel: 'canonical', href: `${base}/` }, injectTo: 'head' },
-          { tag: 'meta', attrs: { property: 'og:url', content: `${base}/` }, injectTo: 'head' },
+          { tag: 'link', attrs: { rel: 'canonical', href: `${siteUrl}/` }, injectTo: 'head' },
+          { tag: 'meta', attrs: { property: 'og:url', content: `${siteUrl}/` }, injectTo: 'head' },
         ],
       }
     },
