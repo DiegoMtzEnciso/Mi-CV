@@ -5,6 +5,7 @@ import { Icon } from '@/components/common/Icon.jsx'
 import { LinkButton } from '@/components/common/LinkButton.jsx'
 import { profile } from '@/data/profile.js'
 import { useLanguage } from '@/i18n/LanguageContext.js'
+import { calendlyUrl } from '@/lib/env.js'
 import styles from './Contact.module.css'
 
 export function Contact() {
@@ -33,6 +34,7 @@ export function Contact() {
             LinkedIn
           </LinkButton>
           <CvButton />
+          {calendlyUrl && <LinkButton href={calendlyUrl}>{t.contact.schedule}</LinkButton>}
         </EmailActions>
       </BentoCard>
     </section>

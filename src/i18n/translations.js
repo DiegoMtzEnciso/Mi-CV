@@ -81,6 +81,7 @@ export const translations = {
       aiLabel: 'Flujo de trabajo con IA',
     },
     contact: {
+      schedule: 'Agendar una reunión',
       eyebrow: 'Contacto',
       title: '¿Tienes una vacante o un proyecto?',
       text: 'Escríbeme. Estoy abierto a ofertas laborales, prácticas profesionales y proyectos freelance.',
@@ -168,6 +169,7 @@ export const translations = {
       aiLabel: 'AI-assisted workflow',
     },
     contact: {
+      schedule: 'Book a meeting',
       eyebrow: 'Contact',
       title: 'Hiring, or have a project in mind?',
       text: 'Get in touch. I am open to job offers, internships and freelance projects.',
