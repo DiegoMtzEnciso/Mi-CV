@@ -16,7 +16,6 @@ npm run preview
 
 ```
 plugins/site.js         detecta CV, foto y capturas; completa el SEO
-scripts/check-embeds.mjs
 src/
   main.jsx  App.jsx     proveedores (GlassProvider, idioma, tooltips) y página
   styles/               tokens.css (colores por tema) y global.css (base, bento, animaciones)
@@ -26,7 +25,7 @@ src/
   components/
     glassyui/           componentes instalados con la CLI de shadcn
     common/             piezas del portafolio construidas sobre Glassy UI
-    projects/           tarjeta de proyecto y modal de demo
+    projects/           tarjeta de proyecto y captura enlazada
     layout/             Header, AppDock, Footer
     background/         orbes ambientales
     ui/                 reservado para shadcn
@@ -37,9 +36,7 @@ src/
 
 - **Completar datos:** todo lo pendiente está en `src/data/portfolio.js`; busca `TODO(`.
   Un campo pendiente no se muestra.
-- **Publicar un proyecto:** pon su `image` (WebP de 1280×800 en `public/projects/`) o su `url_demo`.
-  Sin ninguno de los dos solo aparece en `npm run dev`, marcado como borrador.
-- **Demos en iframe:** ejecuta `npm run check:embeds` al agregar una URL y ajusta `embed`.
+- **Añadir un proyecto:** un objeto en `projects` con su captura (1280 px, WebP) en `public/projects/`.
 - **Activar el CV:** copia el PDF a `public/cv.pdf`. Sin ese archivo no hay botón.
 - **Foto de perfil (opcional):** `public/avatar.jpg`, cuadrada.
 - **Textos de la interfaz:** `src/i18n/translations.js` (ES y EN con las mismas claves).

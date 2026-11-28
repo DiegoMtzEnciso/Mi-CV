@@ -1,7 +1,6 @@
 const stroke = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.75, strokeLinecap: 'round', strokeLinejoin: 'round' }
 
 const icons = {
-  close: <path {...stroke} d="M6 6l12 12M18 6 6 18" />,
   home: <path {...stroke} d="M4 11.5 12 4l8 7.5M6 10v10h12V10M10 20v-5h4v5" />,
   user: <path {...stroke} d="M12 12.5a4.25 4.25 0 1 0 0-8.5 4.25 4.25 0 0 0 0 8.5ZM4.5 20.5a7.5 7.5 0 0 1 15 0" />,
   grid: <path {...stroke} d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" />,

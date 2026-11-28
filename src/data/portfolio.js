@@ -7,8 +7,7 @@
  * - Textos que cambian con el idioma: { es: '...', en: '...' }.
  * - Fechas: 'AAAA-MM' (ej. '2024-03') o solo 'AAAA'.
  *
- * No importes aquí componentes ni nada del navegador: vite.config.js y
- * scripts/check-embeds.mjs también leen este archivo.
+ * No importes aquí componentes ni nada del navegador: plugins/site.js también lo lee.
  */
 export const TODO = (hint) => Object.freeze({ todo: hint })
 
@@ -94,10 +93,8 @@ export const aiTools = ['Claude Code', 'Gemini', 'GitHub Copilot', 'Codex', 'Ope
 // Proyectos
 //
 //  image     Captura 1280×800 en WebP dentro de public/projects/. Ej.: '/projects/pos.webp'
-//  url_demo  Sin URL no aparece el botón "Ver demo en vivo".
+//  url_demo  URL del sitio. Sin ella no se muestra ningún enlace.
 //  url_repo  Usa null si el repositorio es privado.
-//  embed     false si el sitio prohíbe mostrarse en un iframe (compruébalo con
-//            `npm run check:embeds`). El modal enseña entonces la captura.
 // ---------------------------------------------------------------------------
 export const projects = [
   {
@@ -116,7 +113,6 @@ export const projects = [
     url_demo: 'https://petcare.stardest.com',
     url_repo: TODO('PetCare · URL del repositorio, o null si es privado'),
     image: '/projects/petcare.webp',
-    embed: true,
   },
   {
     id: 'oxis-web',
@@ -134,8 +130,6 @@ export const projects = [
     url_demo: 'https://oxis.mx/',
     url_repo: TODO('Oxis · URL del repositorio, o null si es privado'),
     image: '/projects/oxis.webp',
-    // Comprobado el 2026-11-28: responde X-Frame-Options: DENY y CSP frame-ancestors 'none'.
-    embed: false,
   },
   {
     id: 'kikos',
@@ -154,6 +148,5 @@ export const projects = [
     url_repo: TODO("KIKO'S · URL del repositorio, o null si es privado"),
     // Captura de 1280 px de ancho. Mientras el archivo no exista se muestra un marcador temporal.
     image: '/projects/kikos.webp',
-    embed: true,
   },
 ]

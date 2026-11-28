@@ -3,15 +3,14 @@ import { Icon } from '@/components/common/Icon.jsx'
 import { LinkButton } from '@/components/common/LinkButton.jsx'
 import { TagList } from '@/components/common/TagList.jsx'
 import { GlassBadge } from '@/components/glassyui/glass-badge'
-import { GlassButton } from '@/components/glassyui/glass-button'
 import { useLanguage } from '@/i18n/LanguageContext.js'
 import { isFilled, localize } from '@/lib/content.js'
-import actionStyles from '@/components/common/Actions.module.css'
+import { ProjectPreview } from './ProjectPreview.jsx'
 import styles from './ProjectCard.module.css'
 
 const details = ['problem', 'solution', 'result']
 
-export function ProjectCard({ project, onOpenDemo }) {
+export function ProjectCard({ project }) {
   const { lang, t } = useLanguage()
 
   const category = localize(project.category, lang)
@@ -20,25 +19,13 @@ export function ProjectCard({ project, onOpenDemo }) {
   const role = localize(project.role, lang)
   // La captura solo se usa si el archivo existe en public/projects/.
   const image = __PUBLIC_ASSETS__.projects.includes(project.image) ? project.image : null
-  const demoUrl = isFilled(project.url_demo) ? project.url_demo : null
+  // Sin URL (TODO o null) no se genera ningún enlace.
+  const url = isFilled(project.url_demo) ? project.url_demo : null
   const filledDetails = details.filter((key) => localize(project[key], lang))
 
   return (
     <BentoCard role="article" className={`${styles.card} span-6`}>
-      <div className={styles.preview}>
-        {image ? (
-          <img
-            src={image}
-            alt={t.projects.imageAlt.replace('{title}', title)}
-            width="1280"
-            height="800"
-            loading="lazy"
-            decoding="async"
-          />
-        ) : (
-          <p className={styles.noImage}>{title}</p>
-        )}
-      </div>
+      <ProjectPreview title={title} url={url} image={image} />
 
       <div className={styles.badges}>
         <GlassBadge tone="blue">{category}</GlassBadge>
@@ -68,21 +55,8 @@ export function ProjectCard({ project, onOpenDemo }) {
       </div>
 
       <div className={styles.footer}>
-        {demoUrl && (
-          <GlassButton
-            variant="prominent"
-            className={actionStyles.action}
-            aria-haspopup="dialog"
-            onClick={(event) =>
-              onOpenDemo({ title, url: demoUrl, image, embed: project.embed, opener: event.currentTarget })
-            }
-          >
-            {t.projects.liveDemo}
-            <span className="visually-hidden">: {title}</span>
-          </GlassButton>
-        )}
-        {demoUrl && (
-          <LinkButton href={demoUrl}>
+        {url && (
+          <LinkButton href={url}>
             {t.projects.openSite}
             <span className="visually-hidden">: {title}</span>
             <Icon name="arrowUpRight" size={16} />
