@@ -1,18 +1,14 @@
 const email = 'devdiegomtz@gmail.com'
 
 export const profile = {
-  name: 'Diego Martinez',
+  name: 'Diego Martínez',
   email,
   mailto: `mailto:${email}`,
   github: 'https://github.com/DiegoMtzEnciso',
   linkedin: 'https://www.linkedin.com/in/diego-martinez-349522443',
-  company: { name: 'Oxis', url: 'https://oxis.mx/' },
-  cv: {
-    href: '/cv-diego-martinez.pdf',
-    fileName: 'cv-diego-martinez.pdf',
-    // Lo calcula vite.config.js según exista el PDF en /public.
-    available: __CV_AVAILABLE__,
-  },
+  // Solo se muestra si existe public/cv.pdf (lo detecta plugins/site.js).
+  cv: { href: '/cv.pdf', fileName: 'CV-Diego-Martinez.pdf', available: __PUBLIC_ASSETS__.cv },
+  avatar: __PUBLIC_ASSETS__.avatar ? '/avatar.jpg' : null,
 }
 
 // Secciones enlazadas desde el Dock (las etiquetas están en translations.js, en nav.<id>).

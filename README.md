@@ -1,4 +1,4 @@
-# Portafolio de Diego Martinez
+# Portafolio de Diego Martínez
 
 Landing tipo CV en React + Vite con estética Liquid Glass (macOS / iOS), modo claro y oscuro,
 y componentes de [Glassy UI](https://glassyui.com) en `src/components/glassyui/`.
@@ -15,6 +15,8 @@ npm run preview
 ## Estructura
 
 ```
+plugins/site.js         detecta CV, foto y capturas; completa el SEO
+scripts/check-embeds.mjs
 src/
   main.jsx  App.jsx     proveedores (GlassProvider, idioma, tooltips) y página
   styles/               tokens.css (colores por tema) y global.css (base, bento, animaciones)
@@ -24,6 +26,7 @@ src/
   components/
     glassyui/           componentes instalados con la CLI de shadcn
     common/             piezas del portafolio construidas sobre Glassy UI
+    projects/           tarjeta de proyecto y modal de demo
     layout/             Header, AppDock, Footer
     background/         orbes ambientales
     ui/                 reservado para shadcn
@@ -32,14 +35,16 @@ src/
 
 ## Tareas comunes
 
-- **Activar el CV:** copia el PDF a `public/cv-diego-martinez.pdf` y reinicia `npm run dev`
-  (o vuelve a compilar). Mientras no exista, el botón muestra "CV en PDF próximamente".
-- **Añadir un proyecto:** agrega un objeto en `src/data/projects.js` y sus textos en
-  `projects.items.<id>` para `es` y `en` en `src/i18n/translations.js`.
-- **Añadir una habilidad:** edita `src/data/skills.js`.
-- **Actualizar los semestres restantes:** `about.education` en `translations.js` (ES y EN).
+- **Completar datos:** todo lo pendiente está en `src/data/portfolio.js`; busca `TODO(`.
+  Un campo pendiente no se muestra.
+- **Publicar un proyecto:** pon su `image` (WebP de 1280×800 en `public/projects/`) o su `url_demo`.
+  Sin ninguno de los dos solo aparece en `npm run dev`, marcado como borrador.
+- **Demos en iframe:** ejecuta `npm run check:embeds` al agregar una URL y ajusta `embed`.
+- **Activar el CV:** copia el PDF a `public/cv.pdf`. Sin ese archivo no hay botón.
+- **Foto de perfil (opcional):** `public/avatar.jpg`, cuadrada.
+- **Textos de la interfaz:** `src/i18n/translations.js` (ES y EN con las mismas claves).
 - **Cambiar colores, radios o duraciones:** `src/styles/tokens.css` (hay valores para cada tema).
-- **Cambiar los filtros del stack:** `skillFilters` en `src/data/skills.js` y `stack.filters` en las traducciones.
+- **Imagen para compartir:** `public/og.png` (1200×630).
 - **Actualizar Glassy UI:** `npx shadcn@4.14.1 add @glassyui/<componente>` sobrescribe esos archivos;
   los ajustes propios están fuera de `components/glassyui/`.
 - **Compartir la versión en inglés:** añade `?lang=en` a la URL.
@@ -62,4 +67,4 @@ El `Dockerfile` compila con Node 22 y sirve `dist/` con nginx en el puerto 80.
 3. Para redesplegar en cada `git push`, crea un webhook en GitHub con `https://stardest.com/webhook`
    y el secreto que muestra StarDest al terminar el despliegue.
 
-Para activar el CV, añade `public/cv-diego-martinez.pdf`, haz commit y push.
+Para activar el CV, añade `public/cv.pdf`, haz commit y push.

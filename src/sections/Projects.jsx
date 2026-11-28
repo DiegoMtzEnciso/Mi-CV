@@ -1,55 +1,26 @@
-import { BentoCard } from '@/components/common/BentoCard.jsx'
-import { Icon } from '@/components/common/Icon.jsx'
-import { LinkButton } from '@/components/common/LinkButton.jsx'
+import { useState } from 'react'
 import { Section } from '@/components/common/Section.jsx'
-import { TagList } from '@/components/common/TagList.jsx'
-import { GlassBadge } from '@/components/glassyui/glass-badge'
-import { projects } from '@/data/projects.js'
+import { DemoModal } from '@/components/projects/DemoModal.jsx'
+import { ProjectCard } from '@/components/projects/ProjectCard.jsx'
+import { projects } from '@/data/portfolio.js'
 import { useLanguage } from '@/i18n/LanguageContext.js'
-import styles from './Projects.module.css'
+import { isPublished } from '@/lib/content.js'
 
-const badgeTone = { cyan: 'blue', violet: 'purple' }
-
-function ProjectCard({ project }) {
-  const { t } = useLanguage()
-  const copy = t.projects.items[project.id]
-  const tone = badgeTone[project.accent]
-
-  return (
-    <BentoCard role="article" className={`${styles.card} ${styles[project.accent]} span-6`}>
-      <GlassBadge tone={tone}>{copy.kind}</GlassBadge>
-      <h3 className={styles.name}>{project.name}</h3>
-      <p className={styles.description}>{copy.description}</p>
-
-      <div className={styles.meta}>
-        <dl className={styles.role}>
-          <dt>{t.projects.roleLabel}</dt>
-          <dd>{copy.role}</dd>
-        </dl>
-        <TagList items={project.tech} tone={tone} />
-      </div>
-
-      <div className={styles.footer}>
-        <LinkButton href={project.url}>
-          {t.actions.visit}
-          <span className="visually-hidden">: {project.name}</span>
-          <Icon name="arrowUpRight" size={16} />
-        </LinkButton>
-      </div>
-    </BentoCard>
-  )
-}
+// Los borradores (sin captura ni demo) solo se ven con `npm run dev`.
+const visibleProjects = projects.filter((project) => import.meta.env.DEV || isPublished(project))
 
 export function Projects() {
   const { t } = useLanguage()
+  const [demo, setDemo] = useState(null)
 
   return (
     <Section id="projects" eyebrow={t.projects.eyebrow} title={t.projects.title}>
       <div className="bento">
-        {projects.map((project) => (
-          <ProjectCard key={project.id} project={project} />
+        {visibleProjects.map((project) => (
+          <ProjectCard key={project.id} project={project} onOpenDemo={setDemo} />
         ))}
       </div>
+      <DemoModal demo={demo} onClose={() => setDemo(null)} />
     </Section>
   )
 }

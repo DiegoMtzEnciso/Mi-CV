@@ -5,6 +5,12 @@
   margin-top: 12px;
 }
 
+@media (max-width: 767px) {
+  .header {
+    position: static;
+  }
+}
+
 .bar {
   --lg-panel-radius: 999px;
   display: flex;

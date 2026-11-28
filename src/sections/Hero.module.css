@@ -8,8 +8,23 @@
   justify-content: center;
 }
 
+.identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.avatar {
+  flex: none;
+  width: 88px;
+  height: 88px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
 .badge {
-  align-self: flex-start;
   padding: 0.35rem 0.8rem;
   white-space: normal;
 }
@@ -97,6 +112,12 @@
 .currentAction {
   margin-top: auto;
   padding-top: 20px;
+}
+
+@media (max-width: 479px) {
+  .actions > a {
+    flex: 1 1 40%;
+  }
 }
 
 @media (min-width: 480px) {

@@ -17,7 +17,7 @@
 
   /* Velo propio sobre el vidrio de Glassy UI: asegura contraste sin tapar la refracción. */
   --card-tint: rgb(16 16 24 / 0.55);
-  --header-tint: rgb(16 16 22 / 0.62);
+  --header-tint: rgb(14 14 20 / 0.8);
 
   --orb-violet: rgb(124 58 237 / 0.42);
   --orb-blue: rgb(0 103 217 / 0.4);
@@ -43,7 +43,7 @@
   --text-2: #424248;
   --line: rgb(0 0 0 / 0.11);
 
-  --accent-blue: #0055b3;
+  --accent-blue: #004796;
   --accent-cyan: #005e73;
   --accent-violet: #5f2bb8;
   --success: #0d6329;
@@ -51,7 +51,7 @@
   --focus: #0055b3;
 
   --card-tint: rgb(255 255 255 / 0.5);
-  --header-tint: rgb(255 255 255 / 0.62);
+  --header-tint: rgb(255 255 255 / 0.84);
 
   --orb-violet: rgb(139 92 246 / 0.3);
   --orb-blue: rgb(56 152 255 / 0.32);
@@ -62,5 +62,13 @@
 @media (min-width: 768px) {
   :root {
     --gap: 20px;
+  }
+}
+
+/* En móvil el Dock está arriba: no hace falta reservar espacio al final de la página. */
+@media (max-width: 767px) {
+  :root {
+    --header-height: 70px;
+    --dock-space: 24px;
   }
 }

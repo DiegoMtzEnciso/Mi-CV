@@ -7,14 +7,8 @@ import styles from './Actions.module.css'
 export function CvButton() {
   const { t } = useLanguage()
 
-  if (!profile.cv.available) {
-    return (
-      <GlassButton variant="soft" disabled className={`${styles.action} ${styles.pending}`}>
-        <Icon name="download" />
-        {t.actions.cvSoon}
-      </GlassButton>
-    )
-  }
+  // Sin public/cv.pdf no se muestra nada.
+  if (!profile.cv.available) return null
 
   return (
     <GlassButton asChild variant="soft" className={styles.action}>

@@ -1,0 +1,118 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.preview {
+  align-self: stretch;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--text) 5%, transparent);
+}
+
+.preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.noImage {
+  display: grid;
+  height: 100%;
+  padding: 16px;
+  place-items: center;
+  color: var(--text-2);
+  text-align: center;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.badges > span {
+  white-space: normal;
+}
+
+.name {
+  margin-top: 12px;
+  font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.description {
+  margin-top: 8px;
+  color: var(--text-2);
+}
+
+.details {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0 0;
+}
+
+.details dt,
+.role dt {
+  color: var(--text-2);
+  font-size: 0.8rem;
+}
+
+.details dd,
+.role dd {
+  margin: 0;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-self: stretch;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.role {
+  margin: 0;
+}
+
+.role dd {
+  font-weight: 600;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-self: stretch;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 479px) {
+  .footer > * {
+    flex: 1 1 100%;
+  }
+}
+
+@media (min-width: 768px) {
+  /* Con un total impar, la última tarjeta ocupa toda la fila. */
+  .card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .card:last-child:nth-child(odd) .preview {
+    align-self: center;
+    width: min(100%, 640px);
+  }
+}

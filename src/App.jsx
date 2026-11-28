@@ -19,6 +19,7 @@ export default function App() {
       </a>
       <AmbientBackground />
       <Header />
+      <AppDock />
       <main id="main" tabIndex={-1}>
         <Hero />
         <About />
@@ -27,7 +28,6 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
-      <AppDock />
     </>
   )
 }

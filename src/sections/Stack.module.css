@@ -8,3 +8,12 @@
   min-height: 40px;
   padding-inline: 0.25rem;
 }
+
+.ai {
+  padding-block: 18px;
+  font-size: 0.95rem;
+}
+
+.ai span {
+  color: var(--text-2);
+}

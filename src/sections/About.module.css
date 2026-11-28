@@ -85,3 +85,19 @@
   color: var(--text-2);
   font-size: 0.85rem;
 }
+
+.since {
+  color: var(--text-2);
+  font-size: 0.85rem;
+}
+
+.achievements {
+  margin-top: 16px;
+  padding-left: 18px;
+  list-style: disc;
+  font-size: 0.92rem;
+}
+
+.achievements li + li {
+  margin-top: 6px;
+}

@@ -22,7 +22,9 @@ function getObserver() {
           observer.unobserve(entry.target)
         })
     },
-    { rootMargin: '0px 0px -6% 0px' },
+    // El margen superior enorme cuenta como visible todo lo que ya quedó arriba (saltos por ancla
+    // o scroll muy rápido). Sin margen inferior, nada del final de la página se queda oculto.
+    { rootMargin: '100000px 0px 0px 0px' },
   )
   return observer
 }
@@ -31,7 +33,7 @@ function getObserver() {
 export function useReveal() {
   return useCallback((node) => {
     if (!node) return undefined
-    if (!('IntersectionObserver' in window)) {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       node.dataset.revealed = 'true'
       return undefined
     }

@@ -254,6 +254,11 @@ body {
     scroll-behavior: auto;
   }
 
+  [data-reveal] {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+
   *,
   *::before,
   *::after {

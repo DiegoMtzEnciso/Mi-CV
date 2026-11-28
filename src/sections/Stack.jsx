@@ -4,18 +4,17 @@ import { Section } from '@/components/common/Section.jsx'
 import sectionStyles from '@/components/common/Section.module.css'
 import { TagList } from '@/components/common/TagList.jsx'
 import { GlassSegmentedControl, GlassSegmentedControlItem } from '@/components/glassyui/glass-segmented-control'
-import { skillFilters, skillGroups } from '@/data/skills.js'
+import { aiTools, stackGroups } from '@/data/portfolio.js'
 import { useLanguage } from '@/i18n/LanguageContext.js'
 import styles from './Stack.module.css'
 
-export function Stack() {
-  const { lang, t } = useLanguage()
-  const [filter, setFilter] = useState(skillFilters[0].id)
+const filters = ['all', ...stackGroups.map(({ id }) => id)]
 
-  const selected = skillFilters.find(({ id }) => id === filter)
-  const visible = selected.groups
-    ? skillGroups.filter(({ id }) => selected.groups.includes(id))
-    : skillGroups
+export function Stack() {
+  const { t } = useLanguage()
+  const [filter, setFilter] = useState('all')
+
+  const visible = filter === 'all' ? stackGroups : stackGroups.filter(({ id }) => id === filter)
 
   return (
     <Section id="stack" eyebrow={t.stack.eyebrow} title={t.stack.title}>
@@ -26,7 +25,7 @@ export function Stack() {
           onValueChange={setFilter}
           aria-label={t.stack.filterLabel}
         >
-          {skillFilters.map(({ id }) => (
+          {filters.map((id) => (
             <GlassSegmentedControlItem key={id} value={id}>
               {t.stack.filters[id]}
             </GlassSegmentedControlItem>
@@ -37,11 +36,16 @@ export function Stack() {
       <div className="bento">
         {visible.map(({ id, span, items }) => (
           // La clave incluye el filtro para repetir la entrada escalonada al cambiarlo.
-          <BentoCard key={`${filter}-${id}`} role="article" className={`span-${selected.span ?? span}`}>
+          <BentoCard key={`${filter}-${id}`} role="article" className={`span-${filter === 'all' ? span : 12}`}>
             <h3 className={sectionStyles.label}>{t.stack.groups[id]}</h3>
-            <TagList items={items.map((item) => (typeof item === 'string' ? item : item[lang]))} />
+            <TagList items={items} />
           </BentoCard>
         ))}
+        <BentoCard className={`${styles.ai} span-12`}>
+          <p>
+            <strong>{t.stack.aiLabel}:</strong> <span>{aiTools.join(', ')}.</span>
+          </p>
+        </BentoCard>
       </div>
     </Section>
   )

@@ -49,6 +49,16 @@
   flex-basis: 100%;
 }
 
+@media (max-width: 479px) {
+  .actions > * {
+    flex: 1 1 100%;
+  }
+
+  .actions > a {
+    flex: 1 1 40%;
+  }
+}
+
 @media (min-width: 768px) {
   .card {
     padding-block: 56px;

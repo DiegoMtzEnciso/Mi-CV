@@ -76,6 +76,23 @@
   }
 }
 
+/*
+ * Móvil: en lugar de flotar sobre el contenido, el Dock ocupa su propio espacio arriba
+ * y se queda pegado al desplazarse.
+ */
+@media (max-width: 767px) {
+  .wrapper {
+    position: sticky;
+    top: calc(8px + env(safe-area-inset-top));
+    bottom: auto;
+    margin-top: 8px;
+  }
+
+  .dock > :global(.lg-dock-shelf) {
+    background-color: color-mix(in srgb, var(--bg) 82%, transparent);
+  }
+}
+
 @media print {
   .wrapper {
     display: none;
