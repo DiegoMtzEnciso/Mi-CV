@@ -203,7 +203,7 @@ export const projects = [
     tech: ['React'],
     url_demo: KIKOS_URL,
     url_repo: TODO("KIKO'S · URL del repositorio, o null si es privado"),
-    // Captura de 1280 px de ancho. Mientras el archivo no exista se muestra un marcador temporal.
+    // Se regenera con `npm run capture:kikos`. Si falta el archivo se muestra un marcador temporal.
     image: '/projects/kikos.webp',
   },
 ]

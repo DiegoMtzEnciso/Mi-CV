@@ -36,6 +36,7 @@ src/
 
 - **Completar datos:** todo lo pendiente está en `src/data/portfolio.js`; busca `TODO(`.
   Un campo pendiente no se muestra.
+- **Actualizar la captura de KIKO'S:** `npm run capture:kikos` (usa tu Chrome).
 - **Añadir un proyecto:** un objeto en `projects` con su captura (1280 px, WebP) en `public/projects/`.
 - **Activar el CV:** copia el PDF a `public/cv-diego-martinez.pdf`. El archivo actual es temporal: solo se ofrece en desarrollo.
 - **Foto de perfil (opcional):** `public/avatar.jpg`, cuadrada.
