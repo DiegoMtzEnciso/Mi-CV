@@ -50,11 +50,10 @@
 
 .meta {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-self: stretch;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 14px;
+  align-items: flex-start;
+  gap: 12px;
   margin-top: auto;
   padding-top: 20px;
 }
