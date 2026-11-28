@@ -25,13 +25,13 @@ export const experience = {
     en: 'Co-founder & Software Development Manager (SDM)',
   },
   summary: {
-    es: 'Agencia que cofundé para llevar negocios tradicionales al entorno digital, con presencia web y sistemas a medida. Trato directamente con los clientes.',
-    en: 'An agency I co-founded to take traditional businesses online, with a web presence and custom systems. I work directly with clients.',
+    es: 'Agencia que cofundé, enfocada en llevar negocios tradicionales al entorno digital con presencia web y sistemas a medida. Atiendo proyectos de la agencia.',
+    en: 'An agency I co-founded, focused on taking traditional businesses online with a web presence and custom systems. I work on the agency’s projects.',
   },
   startDate: TODO("Fecha de inicio en Oxis ('AAAA-MM')"),
   achievements: [
-    TODO('Logro 1, sitios o sistemas entregados: { es, en }'),
-    TODO('Logro 2, clientes atendidos: { es, en }'),
+    TODO('Logro 1, sitios o sistemas que hayas terminado: { es, en }'),
+    TODO('Logro 2, proyectos de la agencia en los que participaste: { es, en }'),
     TODO('Logro 3, un resultado concreto y verificable: { es, en }'),
   ],
 }

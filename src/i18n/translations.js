@@ -34,7 +34,7 @@ export const translations = {
       statusItems: ['Ofertas laborales', 'Prácticas profesionales', 'Proyectos freelance'],
       currentLabel: 'Actualmente',
       currentTitle: 'Cofundador y SDM en Oxis',
-      currentText: 'Agencia que lleva negocios tradicionales al entorno digital.',
+      currentText: 'Agencia enfocada en llevar negocios tradicionales al entorno digital.',
     },
     about: {
       eyebrow: 'Sobre mí',
@@ -44,7 +44,7 @@ export const translations = {
       profileTitle: 'Perfil',
       profile: [
         'Soy desarrollador enfocado en la web. Me interesa que una interfaz sea clara y rápida, y que detrás esté conectada a datos y procesos que funcionen.',
-        'En Oxis trato directamente con los clientes, así que la comunicación y el liderazgo son parte de mi trabajo. Me considero resiliente y aprendo de forma continua: sumo herramientas cuando un proyecto las necesita.',
+        'En Oxis atiendo proyectos de la agencia, donde pongo en práctica la comunicación y el liderazgo. Me considero resiliente y aprendo de forma continua: sumo herramientas cuando un proyecto las necesita.',
       ],
       experienceLabel: 'Experiencia',
       since: 'Desde {date}',
@@ -121,7 +121,7 @@ export const translations = {
       statusItems: ['Job offers', 'Internships', 'Freelance projects'],
       currentLabel: 'Currently',
       currentTitle: 'Co-founder & SDM at Oxis',
-      currentText: 'An agency that takes traditional businesses online.',
+      currentText: 'An agency focused on taking traditional businesses online.',
     },
     about: {
       eyebrow: 'About',
@@ -131,7 +131,7 @@ export const translations = {
       profileTitle: 'Profile',
       profile: [
         'I am a web developer. I care about interfaces that are clear and fast, and that connect to data and processes that actually work.',
-        'At Oxis I work directly with clients, so communication and leadership are part of my job. I consider myself resilient and I keep learning: I pick up new tools when a project needs them.',
+        'At Oxis I work on the agency’s projects, where I put communication and leadership into practice. I consider myself resilient and I keep learning: I pick up new tools when a project needs them.',
       ],
       experienceLabel: 'Experience',
       since: 'Since {date}',
