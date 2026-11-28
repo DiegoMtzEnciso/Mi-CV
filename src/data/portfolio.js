@@ -40,6 +40,19 @@ export const experience = {
 }
 
 // ---------------------------------------------------------------------------
+// Resultados (prueba social): cifras o testimonios REALES.
+// Cada espacio se publica cuando `value` y `label` están completos. En `npm run dev`
+// se ven también los pendientes. Si ninguno está completo, el bloque no existe en producción.
+//   Cifra:      value: { es: '…', en: '…' }, label: { es: 'qué mide', en: '…' }
+//   Testimonio: kind: 'quote', value: la cita, label: quién la dijo (con su permiso)
+// ---------------------------------------------------------------------------
+export const results = [
+  { id: 'result-1', kind: 'metric', value: TODO('Resultado 1: cifra o cita { es, en }'), label: TODO('Resultado 1: qué mide o quién lo dijo { es, en }') },
+  { id: 'result-2', kind: 'metric', value: TODO('Resultado 2: cifra o cita { es, en }'), label: TODO('Resultado 2: qué mide o quién lo dijo { es, en }') },
+  { id: 'result-3', kind: 'quote', value: TODO('Resultado 3: testimonio { es, en }'), label: TODO('Resultado 3: autor del testimonio, con su permiso { es, en }') },
+]
+
+// ---------------------------------------------------------------------------
 // Formación y logros
 // ---------------------------------------------------------------------------
 export const education = [
@@ -66,6 +79,8 @@ export const awards = [
   {
     title: { es: '1er lugar en concurso de programación en C', en: '1st place in a C programming contest' },
     detail: '2022',
+    // Opcional: una línea de contexto.
+    context: TODO('Concurso de C: contexto (organizador, participantes…) { es, en }'),
   },
   // Descomenta cuando la certificación esté terminada y pon el año en `detail`.
   // {

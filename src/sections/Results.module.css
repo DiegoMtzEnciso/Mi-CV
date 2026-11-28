@@ -1,0 +1,36 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+}
+
+.value {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.quote {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.label {
+  margin-top: 10px;
+  color: var(--text-2);
+  font-size: 0.9rem;
+}
+
+.pending {
+  color: var(--text-2);
+  font-size: 0.9rem;
+  font-style: italic;
+}

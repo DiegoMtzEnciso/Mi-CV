@@ -7,6 +7,7 @@ import { About } from './sections/About.jsx'
 import { Contact } from './sections/Contact.jsx'
 import { Hero } from './sections/Hero.jsx'
 import { Projects } from './sections/Projects.jsx'
+import { Results } from './sections/Results.jsx'
 import { Stack } from './sections/Stack.jsx'
 
 export default function App() {
@@ -24,6 +25,7 @@ export default function App() {
         <Hero />
         <About />
         <Projects />
+        <Results />
         <Stack />
         <Contact />
       </main>

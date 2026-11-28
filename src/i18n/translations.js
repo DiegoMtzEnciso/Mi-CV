@@ -69,6 +69,7 @@ export const translations = {
     },
     // Textos que solo aparecen con `npm run dev`.
     dev: { pending: 'Pendiente (TODO en portfolio.js)' },
+    results: { eyebrow: 'Resultados', title: 'Resultados' },
     stack: {
       eyebrow: 'Stack',
       title: 'Stack técnico',
@@ -153,6 +154,7 @@ export const translations = {
     },
     // Textos que solo aparecen con `npm run dev`.
     dev: { pending: 'Pending (TODO in portfolio.js)' },
+    results: { eyebrow: 'Results', title: 'Results' },
     stack: {
       eyebrow: 'Stack',
       title: 'Tech stack',

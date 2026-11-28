@@ -95,7 +95,7 @@ export function About() {
             items={awards.map((award) => ({
               key: award.title.es,
               title: localize(award.title, lang),
-              details: [award.detail],
+              details: [award.detail, localize(award.context, lang)],
             }))}
           />
         </BentoCard>
