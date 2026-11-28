@@ -9,11 +9,22 @@
   padding-inline: 0.25rem;
 }
 
-.ai {
-  padding-block: 18px;
-  font-size: 0.95rem;
+.level + .level {
+  margin-top: 16px;
 }
 
-.ai span {
+.levelTitle {
+  margin: 0 0 8px;
   color: var(--text-2);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* Línea secundaria: sin tarjeta y en letra pequeña. */
+.ai {
+  margin-top: 16px;
+  padding-inline: 4px;
+  color: var(--text-2);
+  font-size: 0.82rem;
 }

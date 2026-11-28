@@ -104,10 +104,44 @@ export const awards = [
 // Vercel, GitHub, Google Calendar API, APIs de Gemini, Cloudflare Turnstile, ATmega328P,
 // PlatformIO, Wokwi, sensores, relés, motores y Node-RED.
 // ---------------------------------------------------------------------------
+// `level`: 'main' (Principal) · 'intermediate' (Intermedio) · 'learning' (Aprendiendo).
+// Sin nivel, la tecnología se muestra sin encabezado (en `npm run dev`, como pendiente).
+export const stackLevels = ['main', 'intermediate', 'learning']
+
 export const stackGroups = [
-  { id: 'frontend', span: 4, items: ['React', 'JavaScript (ES6+)', 'Vite', 'Tailwind CSS', 'HTML5', 'CSS3'] },
-  { id: 'backend', span: 4, items: ['Node.js', 'Express', 'Supabase', 'PostgreSQL', 'MySQL'] },
-  { id: 'iot', span: 4, items: ['ESP32', 'Arduino', 'C (AVR)', 'MQTT'] },
+  {
+    id: 'frontend',
+    span: 4,
+    items: [
+      { name: 'React', level: TODO('Nivel de React') },
+      { name: 'JavaScript (ES6+)', level: TODO('Nivel de JavaScript (ES6+)') },
+      { name: 'Vite', level: TODO('Nivel de Vite') },
+      { name: 'Tailwind CSS', level: TODO('Nivel de Tailwind CSS') },
+      { name: 'HTML5', level: TODO('Nivel de HTML5') },
+      { name: 'CSS3', level: TODO('Nivel de CSS3') },
+    ],
+  },
+  {
+    id: 'backend',
+    span: 4,
+    items: [
+      { name: 'Node.js', level: TODO('Nivel de Node.js') },
+      { name: 'Express', level: TODO('Nivel de Express') },
+      { name: 'Supabase', level: TODO('Nivel de Supabase') },
+      { name: 'PostgreSQL', level: TODO('Nivel de PostgreSQL') },
+      { name: 'MySQL', level: TODO('Nivel de MySQL') },
+    ],
+  },
+  {
+    id: 'iot',
+    span: 4,
+    items: [
+      { name: 'ESP32', level: TODO('Nivel de ESP32') },
+      { name: 'Arduino', level: TODO('Nivel de Arduino') },
+      { name: 'C (AVR)', level: TODO('Nivel de C (AVR)') },
+      { name: 'MQTT', level: TODO('Nivel de MQTT') },
+    ],
+  },
 ]
 
 export const aiTools = ['Claude Code', 'Gemini', 'GitHub Copilot', 'Codex', 'OpenCode']

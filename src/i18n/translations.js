@@ -69,7 +69,7 @@ export const translations = {
       imageAlt: 'Captura de pantalla de {title}',
     },
     // Textos que solo aparecen con `npm run dev`.
-    dev: { pending: 'Pendiente (TODO en portfolio.js)' },
+    dev: { pendingLevel: 'Nivel pendiente (TODO)', pending: 'Pendiente (TODO en portfolio.js)' },
     results: { eyebrow: 'Resultados', title: 'Resultados' },
     stack: {
       eyebrow: 'Stack',
@@ -77,6 +77,7 @@ export const translations = {
       filterLabel: 'Filtrar tecnologías por categoría',
       filters: { all: 'Todo', frontend: 'Frontend', backend: 'Backend', iot: 'IoT' },
       groups: { frontend: 'Frontend', backend: 'Backend y datos', iot: 'IoT' },
+      levels: { main: 'Principal', intermediate: 'Intermedio', learning: 'Aprendiendo' },
       aiLabel: 'Flujo de trabajo con IA',
     },
     contact: {
@@ -155,7 +156,7 @@ export const translations = {
       imageAlt: 'Screenshot of {title}',
     },
     // Textos que solo aparecen con `npm run dev`.
-    dev: { pending: 'Pending (TODO in portfolio.js)' },
+    dev: { pendingLevel: 'Level pending (TODO)', pending: 'Pending (TODO in portfolio.js)' },
     results: { eyebrow: 'Results', title: 'Results' },
     stack: {
       eyebrow: 'Stack',
@@ -163,6 +164,7 @@ export const translations = {
       filterLabel: 'Filter technologies by category',
       filters: { all: 'All', frontend: 'Frontend', backend: 'Backend', iot: 'IoT' },
       groups: { frontend: 'Frontend', backend: 'Backend & data', iot: 'IoT' },
+      levels: { main: 'Core', intermediate: 'Intermediate', learning: 'Learning' },
       aiLabel: 'AI-assisted workflow',
     },
     contact: {
