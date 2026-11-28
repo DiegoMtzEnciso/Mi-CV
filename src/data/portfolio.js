@@ -40,6 +40,14 @@ export const experience = {
 }
 
 // ---------------------------------------------------------------------------
+// Sobre mí: hoy se muestra un párrafo general sobre liderazgo y resiliencia
+// (translations.js). Al completar este campo, tu ejemplo concreto lo reemplaza.
+// ---------------------------------------------------------------------------
+export const leadershipExample = TODO(
+  'Un ejemplo concreto de liderazgo o resiliencia: qué pasó, qué hiciste y cómo terminó { es, en }',
+)
+
+// ---------------------------------------------------------------------------
 // Resultados (prueba social): cifras o testimonios REALES.
 // Cada espacio se publica cuando `value` y `label` están completos. En `npm run dev`
 // se ven también los pendientes. Si ninguno está completo, el bloque no existe en producción.

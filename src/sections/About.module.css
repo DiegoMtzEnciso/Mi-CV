@@ -101,3 +101,7 @@
 .achievements li + li {
   margin-top: 6px;
 }
+
+.photoRow {
+  margin-bottom: 20px;
+}

@@ -1,9 +1,10 @@
 import { BentoCard } from '@/components/common/BentoCard.jsx'
 import { ExternalLink } from '@/components/common/ExternalLink.jsx'
+import { ProfilePhoto } from '@/components/common/ProfilePhoto.jsx'
 import { Icon } from '@/components/common/Icon.jsx'
 import { Section } from '@/components/common/Section.jsx'
 import sectionStyles from '@/components/common/Section.module.css'
-import { awards, education, experience } from '@/data/portfolio.js'
+import { awards, education, experience, leadershipExample } from '@/data/portfolio.js'
 import { useLanguage } from '@/i18n/LanguageContext.js'
 import { formatDate, localize } from '@/lib/content.js'
 import styles from './About.module.css'
@@ -47,6 +48,9 @@ export function About() {
   const { lang, t } = useLanguage()
   const { about } = t
   const educationItems = useEducationItems()
+  // El ejemplo concreto, cuando exista, reemplaza al párrafo general sobre liderazgo y resiliencia.
+  const [intro, general] = about.profile
+  const paragraphs = [intro, localize(leadershipExample, lang) ?? general]
   const start = formatDate(experience.startDate, lang)
   const achievements = experience.achievements.map((item) => localize(item, lang)).filter(Boolean)
 
@@ -55,8 +59,11 @@ export function About() {
       <div className="bento">
         <BentoCard role="article" className="span-7">
           <h3 className={sectionStyles.label}>{about.profileTitle}</h3>
+          <div className={styles.photoRow}>
+            <ProfilePhoto />
+          </div>
           <div className={styles.text}>
-            {about.profile.map((paragraph) => (
+            {paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>

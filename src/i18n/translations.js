@@ -35,11 +35,12 @@ export const translations = {
       currentLabel: 'Actualmente',
       currentTitle: 'Cofundador y SDM en Oxis',
       currentText: 'Agencia que lleva negocios tradicionales al entorno digital.',
-      avatarAlt: 'Foto de Diego Martínez',
     },
     about: {
       eyebrow: 'Sobre mí',
       title: 'Perfil, experiencia y formación',
+      photoAlt: 'Foto de Diego Martínez',
+      photoPending: 'Foto pendiente',
       profileTitle: 'Perfil',
       profile: [
         'Soy desarrollador enfocado en la web. Me interesa que una interfaz sea clara y rápida, y que detrás esté conectada a datos y procesos que funcionen.',
@@ -120,11 +121,12 @@ export const translations = {
       currentLabel: 'Currently',
       currentTitle: 'Co-founder & SDM at Oxis',
       currentText: 'An agency that takes traditional businesses online.',
-      avatarAlt: 'Photo of Diego Martínez',
     },
     about: {
       eyebrow: 'About',
       title: 'Profile, experience and education',
+      photoAlt: 'Photo of Diego Martínez',
+      photoPending: 'Photo coming soon',
       profileTitle: 'Profile',
       profile: [
         'I am a web developer. I care about interfaces that are clear and fast, and that connect to data and processes that actually work.',
