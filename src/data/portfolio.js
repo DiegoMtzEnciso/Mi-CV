@@ -84,8 +84,8 @@ export const awards = [
   {
     title: { es: '1er lugar en concurso de programación en C', en: '1st place in a C programming contest' },
     detail: '2022',
-    // Opcional: una línea de contexto.
-    context: TODO('Concurso de C: contexto (organizador, participantes…) { es, en }'),
+    // Opcional. Mientras esté pendiente no se muestra nada.
+    context: TODO('Concurso de C: nombre del concurso o institución { es, en }'),
   },
   // Descomenta cuando la certificación esté terminada y pon el año en `detail`.
   // {
