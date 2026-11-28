@@ -26,7 +26,7 @@ export const translations = {
       // ‑ = guion de no separación, para que "Full-Stack" no se parta en móvil.
       role: 'Full‑Stack Developer enfocado en Frontend',
       education:
-        'Técnico Analista Programador (titulado) · Estudiante de Ingeniería en Tecnologías del Internet',
+        'Técnico Analista Programador (titulado) · Estudiante de Ingeniería en Tecnologías de Internet',
       value:
         'Desarrollo interfaces y dashboards conectados a IoT y bases de datos.',
       statusLabel: 'Disponible',
@@ -69,7 +69,6 @@ export const translations = {
     },
     // Textos que solo aparecen con `npm run dev`.
     dev: { pendingLevel: 'Nivel pendiente (TODO)', pending: 'Pendiente (TODO en portfolio.js)' },
-    results: { eyebrow: 'Resultados', title: 'Resultados' },
     stack: {
       eyebrow: 'Stack',
       title: 'Stack técnico',
@@ -156,7 +155,6 @@ export const translations = {
     },
     // Textos que solo aparecen con `npm run dev`.
     dev: { pendingLevel: 'Level pending (TODO)', pending: 'Pending (TODO in portfolio.js)' },
-    results: { eyebrow: 'Results', title: 'Results' },
     stack: {
       eyebrow: 'Stack',
       title: 'Tech stack',

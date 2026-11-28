@@ -45,27 +45,14 @@ export const leadershipExample = TODO(
 )
 
 // ---------------------------------------------------------------------------
-// Resultados (prueba social): cifras o testimonios REALES.
-// Cada espacio se publica cuando `value` y `label` están completos. En `npm run dev`
-// se ven también los pendientes. Si ninguno está completo, el bloque no existe en producción.
-//   Cifra:      value: { es: '…', en: '…' }, label: { es: 'qué mide', en: '…' }
-//   Testimonio: kind: 'quote', value: la cita, label: quién la dijo (con su permiso)
-// ---------------------------------------------------------------------------
-export const results = [
-  { id: 'result-1', kind: 'metric', value: TODO('Resultado 1: cifra o cita { es, en }'), label: TODO('Resultado 1: qué mide o quién lo dijo { es, en }') },
-  { id: 'result-2', kind: 'metric', value: TODO('Resultado 2: cifra o cita { es, en }'), label: TODO('Resultado 2: qué mide o quién lo dijo { es, en }') },
-  { id: 'result-3', kind: 'quote', value: TODO('Resultado 3: testimonio { es, en }'), label: TODO('Resultado 3: autor del testimonio, con su permiso { es, en }') },
-]
-
-// ---------------------------------------------------------------------------
 // Formación y logros
 // ---------------------------------------------------------------------------
 export const education = [
   {
     id: 'engineering',
-    title: { es: 'Ingeniería en Tecnologías del Internet', en: 'Internet Technologies Engineering' },
+    title: { es: 'Ingeniería en Tecnologías de Internet', en: 'Internet Technologies Engineering' },
     status: { es: 'En curso', en: 'In progress' },
-    institution: TODO('Universidad donde cursas la ingeniería'),
+    institution: { es: 'Universidad de Colima', en: 'University of Colima' },
     startDate: TODO("Inicio de la ingeniería ('AAAA-MM')"),
     endDate: TODO("Fecha ESTIMADA de egreso ('AAAA-MM')"),
     endIsEstimate: true,
@@ -196,7 +183,6 @@ export const projects = [
     },
     problem: TODO("KIKO'S · problema que resolvía: { es, en }"),
     solution: TODO("KIKO'S · qué construiste tú: { es, en }"),
-    result: TODO("KIKO'S · resultado o métrica real: { es, en }"),
     role: { es: 'Desarrollador Frontend', en: 'Frontend Developer' },
     tech: ['React'],
     url_demo: KIKOS_URL,
