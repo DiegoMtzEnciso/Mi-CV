@@ -8,7 +8,7 @@ import { isFilled, localize } from '@/lib/content.js'
 import { ProjectPreview } from './ProjectPreview.jsx'
 import styles from './ProjectCard.module.css'
 
-const details = ['problem', 'solution', 'result']
+const details = ['problem', 'solution']
 
 export function ProjectCard({ project }) {
   const { lang, t } = useLanguage()
